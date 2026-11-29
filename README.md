@@ -1,10 +1,10 @@
 (provisório)
 
-\# Ciberataques
+# Ciberataques
 
 
 
-Projeto da disciplina \*\*Eletiva - Linguagem de Programação III - Linguagem Java\*\*.
+Projeto da disciplina **Eletiva - Linguagem de Programação III - Linguagem Java**.
 
 
 
@@ -12,9 +12,9 @@ Composto por dois projetos:
 
 
 
-\- \*\*\[projeto1-importador](projeto1-importador/)\*\*: importador de CSV para PostgreSQL
+- **[projeto1-importador](projeto1-importador/)**: importador de CSV para PostgreSQL
 
-\- \*\*projeto2-api\*\*: API REST e aplicação Web (em desenvolvimento)
+- **projeto2-api**: API REST e aplicação Web (em desenvolvimento)
 
 
 
