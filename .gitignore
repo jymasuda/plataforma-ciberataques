@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.vscode/
+logs/
+relatorios/
+data/*.csv
+application-local.properties
+.env
