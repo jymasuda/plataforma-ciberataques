@@ -1,7 +1,7 @@
 package com.masuda.importador.excecao;
 
 
-public class ConversaoException extends RuntimeException {
+public class ConversaoException extends ImportacaoException {
     private final String coluna;
     private final String valor;
 
