@@ -10,7 +10,7 @@ import java.util.function.Function;
 
 public class ConversorAtaque {
 
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    public static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public AtaqueCibernetico converter(CSVRecord registro) {
         if (!registro.isConsistent()) {
