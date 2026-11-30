@@ -2,6 +2,7 @@ package com.masuda.importador.cli;
 
 import com.masuda.importador.csv.ConversorAtaque;
 import com.masuda.importador.csv.LeitorCsv;
+import com.masuda.importador.excecao.ArquivoInvalidoException;
 import com.masuda.importador.excecao.ConversaoException;
 import com.masuda.importador.model.AtaqueCibernetico;
 import org.springframework.boot.ApplicationArguments;
@@ -50,7 +51,10 @@ public class ImportadorRunner implements ApplicationRunner {
             });
             long total = leitor.contar(caminho);
             System.out.println("Registros lidos: " + total + "| Convertidos: " + convertidos + "| Falhas: " + excecoes);
-        }catch (IOException e){
+        }catch (ArquivoInvalidoException e){
+            System.err.println("Arquivo inválido: " + e.getMessage());
+        }
+        catch (IOException e){
             System.err.println("Erro ao ler o arquivo: " + e.getMessage());
         }
 

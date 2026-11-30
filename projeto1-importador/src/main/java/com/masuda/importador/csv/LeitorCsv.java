@@ -1,5 +1,6 @@
 package com.masuda.importador.csv;
 
+import com.masuda.importador.excecao.ArquivoInvalidoException;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -26,7 +27,7 @@ public class LeitorCsv {
              CSVParser parser = formato.parse(reader)) {
 
             if (parser.getHeaderNames().size() != 25) {
-                throw new IllegalStateException("Esperadas 25 colunas, encontradas "
+                throw new ArquivoInvalidoException("Esperadas 25 colunas, encontradas "
                         + parser.getHeaderNames().size());
             }
 
