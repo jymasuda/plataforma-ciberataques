@@ -1,36 +1,108 @@
 package com.masuda.importador.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Entity
+@Table(name = "ataque_cibernetico", indexes = {
+        @Index(name = "idx_ataque_tipo", columnList = "tipo_ataque"),
+        @Index(name = "idx_ataque_severidade", columnList = "nivel_severidade"),
+        @Index(name = "idx_ataque_timestamp", columnList = "timestamp")
+})
 public class AtaqueCibernetico {
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "ataque_seq")
+    @SequenceGenerator(name = "ataque_seq", sequenceName = "ataque_seq", allocationSize = 50)
     private Long id;
+
+    @Column(name = "hash_registro", nullable = false, unique = true, length = 64)
     private String hashRegistro;
-    private LocalDateTime timestamp; // yyyy-MM-dd HH:mm:ss
+
+    @Column(nullable = false)
+    private LocalDateTime timestamp;
+
+    @Column(name = "ip_origem", nullable = false, length = 45)
     private EnderecoIp ipOrigem;
+
+    @Column(name = "ip_destino", nullable = false, length = 45)
     private EnderecoIp ipDestino;
+
+    @Column(name = "porta_origem", nullable = false)
     private Porta portaOrigem;
+
+    @Column(name = "porta_destino", nullable = false)
     private Porta portaDestino;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
     private Protocolo protocolo;
+
+    @Column(name = "tamanho_pacote", nullable = false)
     private Integer tamanhoPacote;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_pacote", nullable = false, length = 10)
     private TipoPacote tipoPacote;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_trafego", nullable = false, length = 10)
     private TipoTrafego tipoTrafego;
+
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String payload;
+
+    @Column(name = "indicadores_malware")
     private String indicadoresMalware;
+
+    @Column(name = "pontuacao_anomalia", nullable = false)
     private Double pontuacaoAnomalia;
+
+    @Column(columnDefinition = "TEXT")
     private String alertas;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_ataque", nullable = false, length = 20)
     private TipoAtaque tipoAtaque;
+
+    @Column(name = "assinatura_ataque", nullable = false)
     private String assinaturaAtaque;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "acao_tomada", nullable = false, length = 10)
     private AcaoTomada acaoTomada;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "nivel_severidade", nullable = false, length = 10)
     private NivelSeveridade nivelSeveridade;
+
+    @Column(name = "informacao_usuario", nullable = false)
     private String informacaoUsuario;
+
+    @Column(columnDefinition = "TEXT", name = "informacao_dispositivo", nullable = false)
     private String informacaoDispositivo;
+
+    @Column(name = "segmento_rede", nullable = false)
     private String segmentoRede;
+
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String geolocalizacao;
+
+    @Column(name = "informacao_proxy")
     private String informacaoProxy;
+
+    @Column(name = "logs_firewall")
     private String logsFirewall;
+
+    @Column(name = "alertas_ids_ips")
     private String alertasIdsIps;
+
+    @Column(name = "fonte_log", nullable = false)
     private String fonteLog;
+
+
+    protected AtaqueCibernetico() { }
 
     public AtaqueCibernetico(String hashRegistro, LocalDateTime timestamp, EnderecoIp ipOrigem, EnderecoIp ipDestino, Porta portaOrigem, Porta portaDestino, Protocolo protocolo, Integer tamanhoPacote, TipoPacote tipoPacote, TipoTrafego tipoTrafego, String payload, String indicadoresMalware, Double pontuacaoAnomalia, String alertas, TipoAtaque tipoAtaque, String assinaturaAtaque, AcaoTomada acaoTomada, NivelSeveridade nivelSeveridade, String informacaoUsuario, String informacaoDispositivo, String segmentoRede, String geolocalizacao, String informacaoProxy, String logsFirewall, String alertasIdsIps, String fonteLog) {
         this.hashRegistro = obrigatorio(hashRegistro, "hashRegistro");
