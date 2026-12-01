@@ -102,7 +102,8 @@ public class AtaqueCibernetico {
     private String fonteLog;
 
 
-    protected AtaqueCibernetico() { }
+    protected AtaqueCibernetico() {
+    }
 
     public AtaqueCibernetico(String hashRegistro, LocalDateTime timestamp, EnderecoIp ipOrigem, EnderecoIp ipDestino, Porta portaOrigem, Porta portaDestino, Protocolo protocolo, Integer tamanhoPacote, TipoPacote tipoPacote, TipoTrafego tipoTrafego, String payload, String indicadoresMalware, Double pontuacaoAnomalia, String alertas, TipoAtaque tipoAtaque, String assinaturaAtaque, AcaoTomada acaoTomada, NivelSeveridade nivelSeveridade, String informacaoUsuario, String informacaoDispositivo, String segmentoRede, String geolocalizacao, String informacaoProxy, String logsFirewall, String alertasIdsIps, String fonteLog) {
         this.hashRegistro = obrigatorio(hashRegistro, "hashRegistro");

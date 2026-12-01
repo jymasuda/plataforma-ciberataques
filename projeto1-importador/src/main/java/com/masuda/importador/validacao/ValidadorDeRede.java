@@ -1,7 +1,6 @@
 package com.masuda.importador.validacao;
 
 import com.masuda.importador.model.EnderecoIp;
-import com.masuda.importador.model.Porta;
 
 import java.util.List;
 

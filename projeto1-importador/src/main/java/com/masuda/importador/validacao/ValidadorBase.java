@@ -40,7 +40,7 @@ public abstract class ValidadorBase<T> implements Validador<T> {
         }
     }
 
-    protected void exigirDecimalEntre(List<ErroValidacao> erros, String campo, String valor, double minimo, double maximo){
+    protected void exigirDecimalEntre(List<ErroValidacao> erros, String campo, String valor, double minimo, double maximo) {
         if (!exigirPreenchido(erros, campo, valor)) return;
         try {
             double numero = Double.parseDouble(valor);
@@ -52,10 +52,10 @@ public abstract class ValidadorBase<T> implements Validador<T> {
         }
     }
 
-    protected void exigirConversao(List<ErroValidacao> erros, String campo, String valor, Function<String, ?> conversor, String motivo){
+    protected void exigirConversao(List<ErroValidacao> erros, String campo, String valor, Function<String, ?> conversor, String motivo) {
         try {
             conversor.apply(valor);
-        }catch (RuntimeException e){
+        } catch (RuntimeException e) {
             erro(erros, campo, valor, motivo);
         }
     }
