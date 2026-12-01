@@ -4,7 +4,6 @@ package com.masuda.importador.cli;
 import com.masuda.importador.excecao.ArquivoInvalidoException;
 import com.masuda.importador.service.ImportacaoService;
 import com.masuda.importador.service.ResumoImportacao;
-import com.masuda.importador.validacao.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
@@ -31,7 +30,9 @@ public class ImportadorRunner implements ApplicationRunner, ExitCodeGenerator {
     private int codigoSaida = 0;
 
     @Override
-    public int getExitCode() { return codigoSaida; }
+    public int getExitCode() {
+        return codigoSaida;
+    }
 
     @Override
     public void run(ApplicationArguments args) {
@@ -54,6 +55,7 @@ public class ImportadorRunner implements ApplicationRunner, ExitCodeGenerator {
             System.out.println("===== RESUMO DA IMPORTAÇÃO =====");
             System.out.println("Registros lidos ........ " + r.lidos());
             System.out.println("Rejeitados ............. " + r.rejeitados());
+            System.out.println("Duplicados ignorados ... " + r.duplicados());
             System.out.println("Falhas de gravação ..... " + r.falhasDeGravacao());
             System.out.println("Inseridos .............. " + r.inseridos());
             System.out.println("Relatório de erros ..... "
