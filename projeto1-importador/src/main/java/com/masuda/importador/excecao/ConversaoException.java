@@ -21,5 +21,7 @@ public class ConversaoException extends ImportacaoException {
         return valor;
     }
 
-    public String getMotivo() { return motivo; }
+    public String getMotivo() {
+        return motivo;
+    }
 }

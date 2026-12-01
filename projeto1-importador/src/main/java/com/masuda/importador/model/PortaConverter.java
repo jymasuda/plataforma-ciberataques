@@ -9,6 +9,7 @@ public class PortaConverter implements AttributeConverter<Porta, Integer> {
     public Integer convertToDatabaseColumn(Porta porta) {
         return porta == null ? null : porta.valor();
     }
+
     @Override
     public Porta convertToEntityAttribute(Integer valor) {
         return valor == null ? null : new Porta(valor);

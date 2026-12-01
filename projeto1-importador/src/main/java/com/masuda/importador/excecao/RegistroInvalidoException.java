@@ -15,6 +15,11 @@ public class RegistroInvalidoException extends ImportacaoException {
         this.erros = List.copyOf(erros);
     }
 
-    public long getNumeroRegistro()    { return numeroRegistro; }
-    public List<ErroValidacao> getErros() { return erros; }
+    public long getNumeroRegistro() {
+        return numeroRegistro;
+    }
+
+    public List<ErroValidacao> getErros() {
+        return erros;
+    }
 }

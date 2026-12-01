@@ -45,7 +45,7 @@ public class ConversorAtaque {
                     textoOuNulo(registro, "Firewall Logs"),
                     textoOuNulo(registro, "IDS/IPS Alerts"),
                     registro.get("Log Source"));
-        } catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             throw new ConversaoException("(registro)", null, e.getMessage(), e);
         }
     }

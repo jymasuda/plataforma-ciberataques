@@ -10,11 +10,12 @@ import java.util.HexFormat;
 public final class HashRegistro {
     private static final String SEPARADOR = "\u001F";
 
-    private HashRegistro() { }
+    private HashRegistro() {
+    }
 
-    public static String calcular(CSVRecord registro){
+    public static String calcular(CSVRecord registro) {
         String texto = String.join(SEPARADOR, registro.toList());
-        try{
+        try {
             byte[] bytes = MessageDigest.getInstance("SHA-256")
                     .digest(texto.getBytes(StandardCharsets.UTF_8));
             return HexFormat.of().formatHex(bytes);

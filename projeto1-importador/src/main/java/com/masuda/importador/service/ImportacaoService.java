@@ -5,8 +5,6 @@ import com.masuda.importador.excecao.ImportacaoException;
 import com.masuda.importador.model.AtaqueCibernetico;
 import com.masuda.importador.relatorio.RelatorioErros;
 import com.masuda.importador.repository.AtaqueRepository;
-import jakarta.persistence.EntityManager;
-import jakarta.transaction.Transactional;
 import org.apache.commons.csv.CSVRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,8 +18,9 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Set;
 
 @Service
 public class ImportacaoService {
@@ -50,12 +49,21 @@ public class ImportacaoService {
         log.info("Importação iniciada: {}", arquivo);
 
         try (RelatorioErros relatorio = new RelatorioErros(diretorioRelatorios)) {
-            Execucao exec = new Execucao(relatorio);
+            Set<String> existentes = new HashSet<>(repository.buscarTodosOsHashes());
+            log.info("{} registros já existem no banco", existentes.size());
+            Execucao exec = new Execucao(relatorio, existentes);
 
             leitor.ler(arquivo, registro -> {
                 exec.lidos++;
                 try {
-                    exec.lote.add(new Pendente(registro, processador.processar(registro)));
+                    AtaqueCibernetico ataque = processador.processar(registro);
+                    if (exec.hashesConhecidos.add(ataque.getHashRegistro())) {
+                        exec.lote.add(new Pendente(registro, ataque));
+                    } else {
+                        exec.duplicados++;
+                        log.debug("Registro {} ignorado: já existe (hash repetido)",
+                                registro.getRecordNumber());
+                    }
                 } catch (ImportacaoException e) {
                     exec.rejeitados++;
                     relatorio.registrar(registro.getRecordNumber(), e);
@@ -70,7 +78,7 @@ public class ImportacaoService {
             }
 
             ResumoImportacao resumo = new ResumoImportacao(exec.lidos, exec.rejeitados,
-                    exec.falhasDeGravacao, exec.inseridos,
+                    exec.duplicados, exec.falhasDeGravacao, exec.inseridos,
                     Duration.between(inicio, Instant.now()), relatorio.getCaminho());
             log.info("Importação concluída: {}", resumo);
             return resumo;
@@ -117,11 +125,13 @@ public class ImportacaoService {
 
     private static class Execucao {
         final RelatorioErros relatorio;
+        final Set<String> hashesConhecidos;
         final List<Pendente> lote = new ArrayList<>(TAMANHO_LOTE);
-        long lidos, rejeitados, inseridos, falhasDeGravacao;
+        long lidos, rejeitados, duplicados, inseridos, falhasDeGravacao;
 
-        Execucao(RelatorioErros relatorio) {
+        Execucao(RelatorioErros relatorio, Set<String> hashesConhecidos) {
             this.relatorio = relatorio;
+            this.hashesConhecidos = hashesConhecidos;
         }
     }
 }

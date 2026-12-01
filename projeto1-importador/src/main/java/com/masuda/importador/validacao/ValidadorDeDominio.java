@@ -7,7 +7,7 @@ import java.util.List;
 public class ValidadorDeDominio extends ValidadorBase<RegistroCsv> {
 
     @Override
-    protected void validarCampos(RegistroCsv registro, List<ErroValidacao> erros){
+    protected void validarCampos(RegistroCsv registro, List<ErroValidacao> erros) {
         exigirConversao(erros, "Protocol", registro.valor("Protocol"), Protocolo::deCsv, "protocolo não reconhecido");
         exigirConversao(erros, "Packet Type", registro.valor("Packet Type"), TipoPacote::deCsv, "tipo de pacote não reconhecido");
         exigirConversao(erros, "Traffic Type", registro.valor("Traffic Type"), TipoTrafego::deCsv, "tipo de tráfego não reconhecido");

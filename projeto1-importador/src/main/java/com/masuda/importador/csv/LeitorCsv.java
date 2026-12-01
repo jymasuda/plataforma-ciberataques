@@ -21,7 +21,7 @@ public class LeitorCsv {
             .setTrim(true)
             .get();
 
-    public void ler(Path arquivo, Consumer<CSVRecord> acao) throws IOException{
+    public void ler(Path arquivo, Consumer<CSVRecord> acao) throws IOException {
 
         try (Reader reader = Files.newBufferedReader(arquivo, StandardCharsets.UTF_8);
              CSVParser parser = formato.parse(reader)) {
@@ -37,7 +37,7 @@ public class LeitorCsv {
         }
     }
 
-    public long contar(Path arquivo) throws  IOException{
+    public long contar(Path arquivo) throws IOException {
         AtomicLong total = new AtomicLong();
         ler(arquivo, registro -> total.incrementAndGet());
         return total.get();

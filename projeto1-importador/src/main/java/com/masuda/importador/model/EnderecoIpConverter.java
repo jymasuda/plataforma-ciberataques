@@ -9,6 +9,7 @@ public class EnderecoIpConverter implements AttributeConverter<EnderecoIp, Strin
     public String convertToDatabaseColumn(EnderecoIp ip) {
         return ip == null ? null : ip.valor();
     }
+
     @Override
     public EnderecoIp convertToEntityAttribute(String texto) {
         return texto == null ? null : new EnderecoIp(texto);
