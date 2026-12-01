@@ -12,15 +12,15 @@ Composto por dois projetos:
 
 
 
-- **[projeto1-importador](projeto1-importador/)**: importador de CSV para PostgreSQL
-
-- **projeto2-api**: API REST e aplicação Web (em desenvolvimento)
-
-
-
-\## Integrantes
+* [**projeto1-importador**](projeto1-importador/): importador de CSV para PostgreSQL
+* **projeto2-api**: API REST e aplicação Web (em desenvolvimento)
 
 
 
-\- Jade Yume Camargo Masuda
+## Integrantes
+
+
+
+* Jade Yume Camargo Masuda
+* Gabriel Barros Silva
 
