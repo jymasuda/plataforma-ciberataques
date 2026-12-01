@@ -1,6 +1,7 @@
 package com.masuda.api.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
@@ -11,6 +12,7 @@ import java.util.Objects;
         @Index(name = "idx_ataque_severidade", columnList = "nivel_severidade"),
         @Index(name = "idx_ataque_timestamp", columnList = "timestamp")
 })
+@SQLRestriction("excluido = false")
 public class AtaqueCibernetico {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "ataque_seq")
@@ -101,6 +103,16 @@ public class AtaqueCibernetico {
     @Column(name = "fonte_log", nullable = false)
     private String fonteLog;
 
+    @Column(nullable = false, columnDefinition = "boolean not null default false")
+    private boolean excluido = false;
+
+    @Column(name = "excluido_em")
+    private LocalDateTime excluidoEm;
+
+    public void excluirLogicamente() {
+        this.excluido = true;
+        this.excluidoEm = LocalDateTime.now();
+    }
 
     protected AtaqueCibernetico() {
     }
