@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ataques Cibernéticos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header>
+    <h1 data-i18n="titulo">Ataques Cibernéticos</h1>
+    <div class="acoes">
+        <select id="idioma" aria-label="Idioma">
+            <option value="pt-BR">Português</option>
+            <option value="en">English</option>
+        </select>
+        <span id="usuario-logado" hidden></span>
+        <button id="btn-sair" hidden data-i18n="sair">Sair</button>
+    </div>
+</header>
+
+<div id="mensagem" role="alert" hidden></div>
+
+<!-- LOGIN -->
+<section id="painel-login">
+    <h2 data-i18n="entrar">Entrar</h2>
+    <form id="form-login">
+        <label><span data-i18n="usuario">Usuário</span>
+            <input name="usuario" required autocomplete="username"></label>
+        <label><span data-i18n="senha">Senha</span>
+            <input name="senha" type="password" required autocomplete="current-password"></label>
+        <button type="submit" data-i18n="entrar">Entrar</button>
+    </form>
+</section>
+
+<!-- APLICAÇÃO (aparece depois do login) -->
+<main id="painel-app" hidden>
+
+    <section>
+        <h2 data-i18n="ataques">Ataques</h2>
+
+        <form id="form-filtros">
+            <label><span data-i18n="tipoAtaque">Tipo de ataque</span>
+                <select name="tipoAtaque">
+                    <option value="" data-i18n="todos">(todos)</option>
+                    <option>MALWARE</option><option>DDOS</option><option>INTRUSION</option>
+                </select></label>
+            <label><span data-i18n="severidade">Severidade</span>
+                <select name="nivelSeveridade">
+                    <option value="" data-i18n="todos">(todos)</option>
+                    <option>LOW</option><option>MEDIUM</option><option>HIGH</option>
+                </select></label>
+            <label><span data-i18n="protocolo">Protocolo</span>
+                <select name="protocolo">
+                    <option value="" data-i18n="todos">(todos)</option>
+                    <option>TCP</option><option>UDP</option><option>ICMP</option>
+                </select></label>
+            <label><span data-i18n="de">De</span>
+                <input name="de" type="datetime-local"></label>
+            <label><span data-i18n="ate">Até</span>
+                <input name="ate" type="datetime-local"></label>
+            <button type="submit" data-i18n="filtrar">Filtrar</button>
+            <button type="reset" data-i18n="limpar">Limpar</button>
+        </form>
+
+        <div class="rolagem">
+            <table id="tabela-ataques">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th data-i18n="data">Data</th>
+                    <th data-i18n="ipOrigem">IP de origem</th>
+                    <th data-i18n="ipDestino">IP de destino</th>
+                    <th data-i18n="protocolo">Protocolo</th>
+                    <th data-i18n="tipoAtaque">Tipo de ataque</th>
+                    <th data-i18n="severidade">Severidade</th>
+                    <th data-i18n="anomalia">Anomalia</th>
+                    <th class="col-admin" hidden></th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <nav class="paginacao">
+            <button id="btn-anterior" data-i18n="anterior">Anterior</button>
+            <span id="info-pagina"></span>
+            <button id="btn-proxima" data-i18n="proxima">Próxima</button>
+        </nav>
+    </section>
+
+    <section>
+        <h2 data-i18n="estatisticas">Estatísticas por tipo de ataque</h2>
+        <div class="rolagem">
+            <table id="tabela-estatisticas">
+                <thead>
+                <tr>
+                    <th data-i18n="tipoAtaque">Tipo de ataque</th>
+                    <th data-i18n="total">Total</th>
+                    <th data-i18n="percentual">%</th>
+                    <th data-i18n="mediaAnomalia">Anomalia média</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2 data-i18n="relatorio">Relatório</h2>
+        <button id="btn-relatorio" data-i18n="gerarRelatorio">Gerar relatório</button>
+        <span id="status-relatorio"></span>
+        <button id="btn-baixar" hidden data-i18n="baixar">Baixar</button>
+    </section>
+
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
