@@ -102,7 +102,7 @@ function limparMensagem() {
 }
 
 function tratarErro(erro) {
-  if (erro.status === 401 && credencial) {      // credencial deixou de valer
+  if (erro.status === 401 && credencial) {
     sair();
     mostrarMensagem(t("sessaoExpirada"));
   } else {
@@ -111,12 +111,12 @@ function tratarErro(erro) {
 }
 
 // ---------- SESSÃO ----------
-let sessao = null;              // { usuario, admin }
+let sessao = null;
 
 async function entrar(usuario, senha) {
   credencial = basicAuth(usuario, senha);
   try {
-    const eu = await api("/api/me");            // 401 se as credenciais estiverem erradas
+    const eu = await api("/api/me");
     sessao = { usuario: eu.usuario, admin: eu.perfis.includes("ROLE_ADMIN") };
     limparMensagem();
     mostrarApp();
@@ -161,7 +161,7 @@ const estado = { pagina: 0, tamanho: 20 };
 function lerFiltros() {
   const params = new URLSearchParams();
   for (const [campo, valor] of new FormData(document.getElementById("form-filtros"))) {
-    if (valor !== "") params.set(campo, valor);          // ignora filtros vazios
+    if (valor !== "") params.set(campo, valor);
   }
   return params;
 }
@@ -173,6 +173,11 @@ async function carregarAtaques() {
   params.set("sort", "timestamp,desc");
 
   const pagina = await api("/api/ataques?" + params);
+
+  if (pagina.conteudo.length === 0 && estado.pagina > 0) {
+    estado.pagina--;
+    return carregarAtaques();
+  }
   desenharTabela(pagina.conteudo);
   desenharPaginacao(pagina);
 }
@@ -185,7 +190,7 @@ function celula(texto) {
 
 function desenharTabela(ataques) {
   const corpo = document.querySelector("#tabela-ataques tbody");
-  corpo.replaceChildren();                               // limpa as linhas antigas
+  corpo.replaceChildren();
 
   if (ataques.length === 0) {
     const tr = document.createElement("tr");
@@ -200,7 +205,7 @@ function desenharTabela(ataques) {
     const tr = document.createElement("tr");
     tr.append(
       celula(a.id),
-      celula(a.timestamp.replace("T", " ")),             // "2023-05-30T06:33:58" -> com espaço
+      celula(a.timestamp.replace("T", " ")),
       celula(a.ipOrigem),
       celula(a.ipDestino),
       celula(a.protocolo),
@@ -209,7 +214,7 @@ function desenharTabela(ataques) {
       celula(a.pontuacaoAnomalia)
     );
 
-    if (sessao.admin) {                                  // coluna do botão Excluir (Passo 8)
+    if (sessao.admin) {
       const td = document.createElement("td");
       const botao = document.createElement("button");
       botao.textContent = t("excluir");
@@ -229,22 +234,58 @@ function desenharPaginacao(pagina) {
   document.getElementById("btn-proxima").disabled = pagina.pagina >= total - 1;
 }
 
-// ---------- PROVISÓRIO (serão escritos nos próximos passos) ----------
-let intervaloRelatorio = null;                 // usado pelo sair() e pelo Passo 10
+// ---------- EXCLUSÃO ----------
+async function excluir(id) {
+  if (!confirm(t("confirmarExclusao", id))) return;
 
-async function carregarEstatisticas() { }      // Passo 9
-async function excluir(id) { }                 // Passo 8
+  try {
+    await api(`/api/ataques/${id}`, { method: "DELETE" });
+    limparMensagem();
+    carregarTudo();
+  } catch (erro) {
+    tratarErro(erro);
+  }
+}
+
+// ---------- ESTATÍSTICAS ----------
+async function carregarEstatisticas() {
+  const itens = await api("/api/estatisticas/tipos-ataque");
+
+  const corpo = document.querySelector("#tabela-estatisticas tbody");
+  corpo.replaceChildren();
+
+  for (const item of itens) {
+    const tr = document.createElement("tr");
+
+    const tdPercentual = celula(item.percentual);        // o número, em texto
+    const barra = document.createElement("div");         // a barra visual (só CSS)
+    barra.className = "barra";
+    barra.style.width = item.percentual + "%";
+    tdPercentual.append(barra);
+
+    tr.append(
+      celula(item.tipoAtaque),
+      celula(item.total),
+      tdPercentual,
+      celula(item.mediaAnomalia)
+    );
+    corpo.append(tr);
+  }
+}
+
+// ---------- PROVISÓRIO (serão escritos nos próximos passos) ----------
+let intervaloRelatorio = null;
 
 // ---------- EVENTOS ----------
 document.getElementById("form-login").addEventListener("submit", evento => {
-  evento.preventDefault();                      // impede o envio padrão do formulário (recarregar a página)
+  evento.preventDefault();
   const dados = new FormData(evento.target);
   entrar(dados.get("usuario"), dados.get("senha"));
 });
 
 document.getElementById("btn-sair").addEventListener("click", sair);
 
-aplicarIdioma();                                // texto inicial
+aplicarIdioma();
 
 document.getElementById("idioma").addEventListener("change", evento => {
   idioma = evento.target.value;
@@ -254,13 +295,13 @@ document.getElementById("idioma").addEventListener("change", evento => {
 
 document.getElementById("form-filtros").addEventListener("submit", evento => {
   evento.preventDefault();
-  estado.pagina = 0;                         // novo filtro: volta para a primeira página
+  estado.pagina = 0;
   carregarAtaques().catch(tratarErro);
 });
 
 document.getElementById("form-filtros").addEventListener("reset", () => {
   estado.pagina = 0;
-  setTimeout(() => carregarAtaques().catch(tratarErro));   // espera o reset terminar de limpar os campos
+  setTimeout(() => carregarAtaques().catch(tratarErro));
 });
 
 document.getElementById("btn-anterior").addEventListener("click", () => {
