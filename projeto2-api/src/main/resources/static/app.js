@@ -273,8 +273,60 @@ async function carregarEstatisticas() {
   }
 }
 
-// ---------- PROVISÓRIO (serão escritos nos próximos passos) ----------
+// ---------- RELATÓRIO ----------
 let intervaloRelatorio = null;
+let relatorioAtual = null;
+
+async function gerarRelatorio() {
+  const criado = await api("/api/relatorios", { method: "POST" });
+  relatorioAtual = criado.id;
+  document.getElementById("btn-baixar").hidden = true;
+  mostrarStatus(criado.status);
+  acompanhar(criado.id);
+}
+
+function acompanhar(id) {
+  clearInterval(intervaloRelatorio);                     // nunca dois acompanhamentos ao mesmo tempo
+  intervaloRelatorio = setInterval(async () => {
+    try {
+      const r = await api(`/api/relatorios/${id}`);
+      mostrarStatus(r.status);
+      if (r.status === "CONCLUIDO") {
+        clearInterval(intervaloRelatorio);
+        document.getElementById("btn-baixar").hidden = false;
+      } else if (r.status === "ERRO") {
+        clearInterval(intervaloRelatorio);
+      }
+    } catch (erro) {
+      clearInterval(intervaloRelatorio);
+      tratarErro(erro);
+    }
+  }, 1500);
+}
+
+function mostrarStatus(status) {
+  document.getElementById("status-relatorio").textContent = t("status" + status);
+}
+async function baixarRelatorio() {
+  const resposta = await fetch(`/api/relatorios/${relatorioAtual}/arquivo`, {
+    headers: { "Authorization": credencial, "Accept-Language": idioma }
+  });
+  if (!resposta.ok) {
+    const erro = new Error(t("erroGenerico"));
+    erro.status = resposta.status;
+    throw erro;
+  }
+
+  const blob = await resposta.blob();
+  const url = URL.createObjectURL(blob);                 // endereço temporário do arquivo em memória
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `relatorio-${relatorioAtual}.csv`;     // nome sugerido para salvar
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);                              // libera a memória
+}
 
 // ---------- EVENTOS ----------
 document.getElementById("form-login").addEventListener("submit", evento => {
@@ -312,4 +364,12 @@ document.getElementById("btn-anterior").addEventListener("click", () => {
 document.getElementById("btn-proxima").addEventListener("click", () => {
   estado.pagina++;
   carregarAtaques().catch(tratarErro);
+});
+
+document.getElementById("btn-relatorio").addEventListener("click", () => {
+  gerarRelatorio().catch(tratarErro);
+});
+
+document.getElementById("btn-baixar").addEventListener("click", () => {
+  baixarRelatorio().catch(tratarErro);
 });
