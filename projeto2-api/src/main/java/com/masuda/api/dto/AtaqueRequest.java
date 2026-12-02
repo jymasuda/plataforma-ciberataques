@@ -9,10 +9,10 @@ public record AtaqueRequest(
         @NotNull @PastOrPresent
         LocalDateTime timestamp,
 
-        @NotBlank @Pattern(regexp = IPV4, message = "IPv4 inválido")
+        @NotBlank @Pattern(regexp = IPV4, message = "{ataque.ip.invalido}")
         String ipOrigem,
 
-        @NotBlank @Pattern(regexp = IPV4, message = "IPv4 inválido")
+        @NotBlank @Pattern(regexp = IPV4, message = "{ataque.ip.invalido}")
         String ipDestino,
 
         @NotNull @Min(0) @Max(65535)
