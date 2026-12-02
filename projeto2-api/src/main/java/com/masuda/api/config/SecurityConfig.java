@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/app.js", "/estilo.css",
+                        .requestMatchers("/", "/index.html", "/app.js", "/estilo.css", "/favicon.ico",
                                 "/api/ping", "/v3/api-docs/**",
                                 "/swagger-ui.html", "/swagger-ui/**").permitAll()
                         .requestMatchers("/api/relatorios/**", "/api/estatisticas/**").hasAnyRole("USER", "ADMIN")

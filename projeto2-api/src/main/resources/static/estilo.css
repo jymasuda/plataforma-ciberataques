@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 1rem; }
+
+[hidden] { display: none !important; }          /* faz o atributo hidden sempre ganhar */
+
+header { display: flex; justify-content: space-between; align-items: center; }
+.acoes { display: flex; gap: .5rem; align-items: center; }
+
+form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-bottom: 1rem; }
+label { display: flex; flex-direction: column; font-size: .85rem; gap: .2rem; }
+input, select, button { padding: .4rem .6rem; font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.rolagem { overflow-x: auto; }                  /* a tabela rola dentro da própria caixa */
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border-bottom: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+th { background: #f2f2f2; }
+
+.paginacao { display: flex; gap: 1rem; align-items: center; justify-content: center; margin: 1rem 0; }
+
+#mensagem { padding: .75rem 1rem; margin: 1rem 0; border-radius: 4px; }
+#mensagem.erro { background: #fde2e2; color: #8a1c1c; }
+#mensagem.info { background: #e2f0fd; color: #1c4a8a; }
+
+.barra { background: #4a90d9; height: .9rem; border-radius: 2px; }
