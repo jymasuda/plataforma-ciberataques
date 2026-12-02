@@ -40,5 +40,10 @@ public class AtaqueController {
         return service.atualizar(id, corpo);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) {
+        service.excluir(id);
+    }
 }
 

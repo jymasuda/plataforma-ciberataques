@@ -67,4 +67,11 @@ public class AtaqueService {
         return AtaqueResponse.de(repository.save(ataque));
     }
 
+    @Transactional
+    public void excluir(Long id){
+        AtaqueCibernetico ataque = buscarEntidade(id);
+        ataque.excluirLogicamente();
+
+        repository.save(ataque);
+    }
 }
