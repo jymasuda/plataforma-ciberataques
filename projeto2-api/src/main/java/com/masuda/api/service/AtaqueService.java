@@ -3,6 +3,7 @@ package com.masuda.api.service;
 import com.masuda.api.dto.AtaqueRequest;
 import com.masuda.api.dto.AtaqueResponse;
 import com.masuda.api.dto.FiltroAtaque;
+import com.masuda.api.dto.PaginaDTO;
 import com.masuda.api.exception.ConflitoException;
 import com.masuda.api.exception.RecursoNaoEncontradoException;
 import com.masuda.api.model.AtaqueCibernetico;
@@ -12,9 +13,8 @@ import com.masuda.api.model.Porta;
 import com.masuda.api.repository.AtaqueRepository;
 import com.masuda.api.repository.AtaqueSpecs;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,12 +44,10 @@ public class AtaqueService {
     }
 
     @Transactional(readOnly = true)
-    public List<AtaqueResponse> listar(FiltroAtaque filtro) {
-        Pageable primeiros20 = PageRequest.of(0, 20, Sort.by(Sort.Direction.DESC, "timestamp"));
-
-        return repository.findAll(AtaqueSpecs.comFiltros(filtro), primeiros20)
-                .map(AtaqueResponse::de)
-                .getContent();
+    public PaginaDTO<AtaqueResponse> listar(FiltroAtaque filtro, Pageable pageable) {
+        Page<AtaqueCibernetico> pagina =
+                repository.findAll(AtaqueSpecs.comFiltros(filtro), pageable);
+        return PaginaDTO.de(pagina.map(AtaqueResponse::de));
     }
 
     @Transactional
