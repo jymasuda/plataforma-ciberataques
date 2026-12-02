@@ -33,14 +33,13 @@ public class AtaqueService {
     public AtaqueResponse buscarPorId(Long id) {
         return repository.findById(id)
                 .map(AtaqueResponse::de)
-                .orElseThrow(() -> new RecursoNaoEncontradoException(
-                        "Ataque com ID " + id + " não encontrado."));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("ataque.nao.encontrado", String.valueOf(id)));
     }
 
     private AtaqueCibernetico buscarEntidade(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException(
-                        "Ataque com ID " + id + " não encontrado."));
+                        "ataque.nao.encontrado", String.valueOf(id)));
     }
 
     @Transactional(readOnly = true)
@@ -55,7 +54,7 @@ public class AtaqueService {
         String hash = HashRegistro.calcular(r);
 
         if (repository.existsByHashRegistro(hash)) {
-            throw new ConflitoException("Já existe um registro com os mesmos dados.");
+            throw new ConflitoException("ataque.hash.duplicado");
         }
 
         AtaqueCibernetico novo = new AtaqueCibernetico(
@@ -70,7 +69,7 @@ public class AtaqueService {
         try {
             return AtaqueResponse.de(repository.saveAndFlush(novo));
         } catch (DataIntegrityViolationException e) {
-            throw new ConflitoException("Já existe um registro com os mesmos dados.");
+            throw new ConflitoException("ataque.hash.duplicado");
         }
     }
 

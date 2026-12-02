@@ -62,7 +62,7 @@ public class RelatorioService {
     public Relatorio buscar(UUID id) {
         Relatorio r = relatorios.get(id);
         if (r == null) {
-            throw new RecursoNaoEncontradoException("Relatório com ID " + id + " não encontrado.");
+            throw new RecursoNaoEncontradoException("relatorio.nao.encontrado", id);
         }
         return r;
     }
@@ -70,7 +70,7 @@ public class RelatorioService {
     public Path arquivoPronto(UUID id) {
         Relatorio r = buscar(id);
         if (r.status() != StatusRelatorio.CONCLUIDO) {
-            throw new ConflitoException("O relatório ainda não está pronto.");
+            throw new ConflitoException("relatorio.nao.pronto");
         }
         return r.arquivo();
     }
