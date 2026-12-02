@@ -142,7 +142,7 @@ function mostrarApp() {
 function sair() {
   credencial = null;
   sessao = null;
-  clearInterval(intervaloRelatorio);            // para o acompanhamento do relatório (Passo 10)
+  clearInterval(intervaloRelatorio);
   document.getElementById("painel-login").hidden = false;
   document.getElementById("painel-app").hidden = true;
   document.getElementById("btn-sair").hidden = true;
@@ -154,6 +154,86 @@ function carregarTudo() {
   carregarAtaques().catch(tratarErro);
   carregarEstatisticas().catch(tratarErro);
 }
+
+// ---------- LISTAGEM ----------
+const estado = { pagina: 0, tamanho: 20 };
+
+function lerFiltros() {
+  const params = new URLSearchParams();
+  for (const [campo, valor] of new FormData(document.getElementById("form-filtros"))) {
+    if (valor !== "") params.set(campo, valor);          // ignora filtros vazios
+  }
+  return params;
+}
+
+async function carregarAtaques() {
+  const params = lerFiltros();
+  params.set("page", estado.pagina);
+  params.set("size", estado.tamanho);
+  params.set("sort", "timestamp,desc");
+
+  const pagina = await api("/api/ataques?" + params);
+  desenharTabela(pagina.conteudo);
+  desenharPaginacao(pagina);
+}
+
+function celula(texto) {
+  const td = document.createElement("td");
+  td.textContent = texto ?? "";
+  return td;
+}
+
+function desenharTabela(ataques) {
+  const corpo = document.querySelector("#tabela-ataques tbody");
+  corpo.replaceChildren();                               // limpa as linhas antigas
+
+  if (ataques.length === 0) {
+    const tr = document.createElement("tr");
+    const td = celula(t("semResultados"));
+    td.colSpan = 9;
+    tr.append(td);
+    corpo.append(tr);
+    return;
+  }
+
+  for (const a of ataques) {
+    const tr = document.createElement("tr");
+    tr.append(
+      celula(a.id),
+      celula(a.timestamp.replace("T", " ")),             // "2023-05-30T06:33:58" -> com espaço
+      celula(a.ipOrigem),
+      celula(a.ipDestino),
+      celula(a.protocolo),
+      celula(a.tipoAtaque),
+      celula(a.nivelSeveridade),
+      celula(a.pontuacaoAnomalia)
+    );
+
+    if (sessao.admin) {                                  // coluna do botão Excluir (Passo 8)
+      const td = document.createElement("td");
+      const botao = document.createElement("button");
+      botao.textContent = t("excluir");
+      botao.addEventListener("click", () => excluir(a.id));
+      td.append(botao);
+      tr.append(td);
+    }
+    corpo.append(tr);
+  }
+}
+
+function desenharPaginacao(pagina) {
+  const total = Math.max(pagina.totalPaginas, 1);
+  document.getElementById("info-pagina").textContent =
+      `${t("pagina")} ${pagina.pagina + 1} / ${total}  (${pagina.totalElementos} ${t("registros")})`;
+  document.getElementById("btn-anterior").disabled = pagina.pagina <= 0;
+  document.getElementById("btn-proxima").disabled = pagina.pagina >= total - 1;
+}
+
+// ---------- PROVISÓRIO (serão escritos nos próximos passos) ----------
+let intervaloRelatorio = null;                 // usado pelo sair() e pelo Passo 10
+
+async function carregarEstatisticas() { }      // Passo 9
+async function excluir(id) { }                 // Passo 8
 
 // ---------- EVENTOS ----------
 document.getElementById("form-login").addEventListener("submit", evento => {
@@ -170,4 +250,25 @@ document.getElementById("idioma").addEventListener("change", evento => {
   idioma = evento.target.value;
   aplicarIdioma();
   if (credencial) carregarTudo();
+});
+
+document.getElementById("form-filtros").addEventListener("submit", evento => {
+  evento.preventDefault();
+  estado.pagina = 0;                         // novo filtro: volta para a primeira página
+  carregarAtaques().catch(tratarErro);
+});
+
+document.getElementById("form-filtros").addEventListener("reset", () => {
+  estado.pagina = 0;
+  setTimeout(() => carregarAtaques().catch(tratarErro));   // espera o reset terminar de limpar os campos
+});
+
+document.getElementById("btn-anterior").addEventListener("click", () => {
+  estado.pagina--;
+  carregarAtaques().catch(tratarErro);
+});
+
+document.getElementById("btn-proxima").addEventListener("click", () => {
+  estado.pagina++;
+  carregarAtaques().catch(tratarErro);
 });
