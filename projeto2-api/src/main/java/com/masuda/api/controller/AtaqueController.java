@@ -3,8 +3,12 @@ package com.masuda.api.controller;
 import com.masuda.api.dto.AtaqueRequest;
 import com.masuda.api.dto.AtaqueResponse;
 import com.masuda.api.dto.FiltroAtaque;
+import com.masuda.api.dto.PaginaDTO;
 import com.masuda.api.service.AtaqueService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -24,8 +28,9 @@ public class AtaqueController {
     }
 
     @GetMapping
-    public List<AtaqueResponse> listar(FiltroAtaque filtro) {
-        return service.listar(filtro);
+    public PaginaDTO<AtaqueResponse> listar(FiltroAtaque filtro,
+                                            @PageableDefault(size = 20, sort = "timestamp", direction = Sort.Direction.DESC) Pageable pageable) {
+        return service.listar(filtro, pageable);
     }
 
     @GetMapping("/{id}")
