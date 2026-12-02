@@ -1,5 +1,6 @@
 package com.masuda.api.config;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,11 +14,17 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
+
+import java.io.IOException;
 
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
+
+    AuthenticationEntryPoint entrada = (req, res, ex) ->
+            escrever(res, 401, "Não autenticado", "Credenciais ausentes ou inválidas.");
 
     @Bean
     SecurityFilterChain filtros(HttpSecurity http) throws Exception {
@@ -32,7 +39,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
-                .httpBasic(Customizer.withDefaults());
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(entrada)
+                        .accessDeniedHandler((req, res, ex) ->
+                                escrever(res, 403, "Acesso negado", "Você não tem permissão para esta operação.")))
+                .httpBasic(b -> b.authenticationEntryPoint(entrada));
         return http.build();
     }
 
@@ -48,5 +59,13 @@ public class SecurityConfig {
         return new InMemoryUserDetailsManager(
                 User.withUsername("admin").password(encoder.encode(senhaAdmin)).roles("ADMIN").build(),
                 User.withUsername("user").password(encoder.encode(senhaUsuario)).roles("USER").build());
+    }
+
+    private static void escrever(HttpServletResponse res, int status, String titulo, String detalhe)
+            throws IOException {
+        res.setStatus(status);
+        res.setContentType("application/problem+json;charset=UTF-8");
+        res.getWriter().write("{\"title\":\"" + titulo + "\",\"status\":" + status
+                + ",\"detail\":\"" + detalhe + "\"}");
     }
 }
