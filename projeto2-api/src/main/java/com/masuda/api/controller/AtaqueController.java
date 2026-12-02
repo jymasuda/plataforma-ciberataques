@@ -34,6 +34,11 @@ public class AtaqueController {
         return ResponseEntity.created(local).body(criado);
     }
 
+    @PutMapping("/{id}")
+    public AtaqueResponse atualizar(@PathVariable Long id,
+                                    @Valid @RequestBody AtaqueRequest corpo) {
+        return service.atualizar(id, corpo);
+    }
 
 }
 

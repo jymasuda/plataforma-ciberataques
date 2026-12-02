@@ -1,5 +1,6 @@
 package com.masuda.api.model;
 
+import com.masuda.api.dto.AtaqueRequest;
 import jakarta.persistence.*;
 import org.hibernate.annotations.SQLRestriction;
 
@@ -272,6 +273,35 @@ public class AtaqueCibernetico {
 
     public LocalDateTime getTimestamp() {
         return timestamp;
+    }
+
+
+    public void atualizarDados(AtaqueRequest r) {
+        this.timestamp = r.timestamp();
+        this.ipOrigem = new EnderecoIp(r.ipOrigem());
+        this.ipDestino = new EnderecoIp(r.ipDestino());
+        this.portaOrigem = new Porta(r.portaOrigem());
+        this.portaDestino = new Porta(r.portaOrigem());
+        this.protocolo = r.protocolo();
+        this.tamanhoPacote = r.tamanhoPacote();
+        this.tipoPacote = r.tipoPacote();
+        this.tipoTrafego = r.tipoTrafego();
+        this.payload = r.payload();
+        this.indicadoresMalware = r.indicadoresMalware();
+        this.pontuacaoAnomalia = r.pontuacaoAnomalia();
+        this.alertas = r.alertas();
+        this.tipoAtaque = r.tipoAtaque();
+        this.assinaturaAtaque = r.assinaturaAtaque();
+        this.acaoTomada = r.acaoTomada();
+        this.nivelSeveridade = r.nivelSeveridade();
+        this.informacaoUsuario = r.informacaoUsuario();
+        this.informacaoDispositivo = r.informacaoDispositivo();
+        this.segmentoRede = r.segmentoRede();
+        this.geolocalizacao = r.geolocalizacao();
+        this.informacaoProxy = r.informacaoProxy();
+        this.logsFirewall = r.logsFirewall();
+        this.alertasIdsIps = r.alertasIdsIps();
+        this.fonteLog = r.fonteLog();
     }
 
     @Override

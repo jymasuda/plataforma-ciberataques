@@ -30,6 +30,12 @@ public class AtaqueService {
                         "Ataque com ID " + id + " não encontrado."));
     }
 
+    private AtaqueCibernetico buscarEntidade(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException(
+                        "Ataque com ID " + id + " não encontrado."));
+    }
+
     @Transactional
     public AtaqueResponse criar(AtaqueRequest r) {
         String hash = HashRegistro.calcular(r);
@@ -54,5 +60,11 @@ public class AtaqueService {
         }
     }
 
+    @Transactional
+    public AtaqueResponse atualizar(Long id, AtaqueRequest r) {
+        AtaqueCibernetico ataque = buscarEntidade(id);
+        ataque.atualizarDados(r);
+        return AtaqueResponse.de(repository.save(ataque));
+    }
 
 }
