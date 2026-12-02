@@ -1,11 +1,15 @@
 package com.masuda.api.controller;
 
+import com.masuda.api.dto.AtaqueRequest;
 import com.masuda.api.dto.AtaqueResponse;
 import com.masuda.api.service.AtaqueService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
+import java.net.URI;
 
 @RestController
 @RequestMapping("/api/ataques")
@@ -21,5 +25,15 @@ public class AtaqueController {
     public AtaqueResponse buscar(@PathVariable Long id) {
         return service.buscarPorId(id);
     }
+
+    @PostMapping
+    public ResponseEntity<AtaqueResponse> criar(@Valid @RequestBody AtaqueRequest corpo) {
+        AtaqueResponse criado = service.criar(corpo);
+        URI local = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}").buildAndExpand(criado.id()).toUri();
+        return ResponseEntity.created(local).body(criado);
+    }
+
+
 }
 
