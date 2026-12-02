@@ -47,6 +47,6 @@ public class SecurityConfig {
                                 @Value("${app.seguranca.senha-usuario}") String senhaUsuario) {
         return new InMemoryUserDetailsManager(
                 User.withUsername("admin").password(encoder.encode(senhaAdmin)).roles("ADMIN").build(),
-                User.withUsername("analista").password(encoder.encode(senhaUsuario)).roles("USER").build());
+                User.withUsername("user").password(encoder.encode(senhaUsuario)).roles("USER").build());
     }
 }
